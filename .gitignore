@@ -1,0 +1,25 @@
+# OS / Editor
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets & Credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*.json
+*token*.json
+
+# Dependencies & Logs
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+*.log
