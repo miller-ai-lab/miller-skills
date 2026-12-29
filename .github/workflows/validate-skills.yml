@@ -1,0 +1,74 @@
+name: Validate Skills & Secret Guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate catalog.json, SKILL.md frontmatter, and scan for secrets
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+          from pathlib import Path
+
+          # 1. Validate catalog.json
+          catalog = json.loads(Path("catalog.json").read_text(encoding="utf-8"))
+          assert isinstance(catalog.get("skills"), list), "catalog.json must have a 'skills' list"
+          for item in catalog["skills"]:
+              for key in ("id", "title", "summary", "path"):
+                  assert item.get(key), f"catalog entry missing '{key}': {item}"
+              skill_md = Path(item["path"]) / "SKILL.md"
+              assert skill_md.is_file(), f"Missing {skill_md}"
+
+          # 2. Validate every skills/*/SKILL.md has name & description frontmatter
+          skills_dir = Path("skills")
+          if skills_dir.is_dir():
+              for child in sorted(skills_dir.iterdir()):
+                  if child.is_dir():
+                      md = child / "SKILL.md"
+                      assert md.is_file(), f"Skill directory {child} is missing SKILL.md"
+                      text = md.read_text(encoding="utf-8")
+                      m = re.match(r"^---\n(.*?)\n---", text, re.S)
+                      assert m, f"{md} must start with YAML frontmatter"
+                      fm = m.group(1)
+                      assert re.search(r"^name:\s*\S+", fm, re.M), f"{md} missing 'name:'"
+                      assert re.search(r"^description:\s*\S+", fm, re.M), f"{md} missing 'description:'"
+
+          # 3. Lightweight secret pattern scan
+          secret_patterns = [
+              ("OpenAI/API key", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b")),
+              ("GitHub PAT", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b")),
+              ("Private key block", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+              ("AWS access key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+          ]
+          errors = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "__pycache__")]
+              for fn in files:
+                  p = Path(root) / fn
+                  if fn == ".env" or (fn.startswith(".env.") and fn != ".env.example"):
+                      errors.append(f"Forbidden env file committed: {p}")
+                      continue
+                  if str(p).endswith("validate-skills.yml"):
+                      continue
+                  try:
+                      content = p.read_text(encoding="utf-8")
+                  except UnicodeDecodeError:
+                      continue
+                  for label, pat in secret_patterns:
+                      if pat.search(content):
+                          errors.append(f"Potential {label} found in {p}")
+
+          if errors:
+              for e in errors:
+                  print("ERROR:", e, file=sys.stderr)
+              sys.exit(1)
+
+          print("All skill structure and secret checks passed.")
+          PY
