@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>片名卡模板</title>
+<style>
+/* 用法：用浏览器打开，直接点文字就能改。改好后把窗口拉到 16:9（或按 F11 全屏）截图，
+   截下来的图拖进剪映当片名卡，加 0.6 秒渐显渐隐，时长 3～4 秒。 */
+html,body{margin:0;height:100%;background:#000}
+.wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.series{font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;font-weight:300;font-size:2.6vw;letter-spacing:.38em;margin-right:-.38em;color:rgba(238,229,214,.66)}
+.title{font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;font-weight:600;font-size:8.6vw;letter-spacing:.14em;margin-right:-.14em;color:#F3ECE1;margin-top:3vw;line-height:1.1}
+.ep{display:flex;align-items:center;gap:2.4vw;margin-top:3.2vw;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-weight:300;font-size:2.3vw;letter-spacing:.5em;color:rgba(238,229,214,.58)}
+.ep span{margin-right:-.5em}
+.ep i{display:block;width:5.8vw;height:1px;background:rgba(238,229,214,.38)}
+[contenteditable]{outline:none}
+</style></head>
+<body><div class="wrap">
+<div class="series" contenteditable>系列名</div>
+<div class="title" contenteditable>这一集的片名</div>
+<div class="ep"><i></i><span contenteditable>第一集</span><i></i></div>
+</div></body></html>

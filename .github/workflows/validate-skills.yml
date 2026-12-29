@@ -19,28 +19,40 @@ jobs:
 
           # 1. Validate catalog.json
           catalog = json.loads(Path("catalog.json").read_text(encoding="utf-8"))
-          assert isinstance(catalog.get("skills"), list), "catalog.json must have a 'skills' list"
-          for item in catalog["skills"]:
-              for key in ("id", "title", "summary", "path"):
-                  assert item.get(key), f"catalog entry missing '{key}': {item}"
-              skill_md = Path(item["path"]) / "SKILL.md"
-              assert skill_md.is_file(), f"Missing {skill_md}"
+          cases = catalog.get("cases")
+          assert isinstance(cases, list) and len(cases) > 0, "catalog.json must have a non-empty 'cases' list"
 
-          # 2. Validate every skills/*/SKILL.md has name & description frontmatter
+          referenced_skills = set()
+          for item in cases:
+              for key in ("case_no", "id", "title", "summary", "type"):
+                  assert item.get(key), f"catalog case missing '{key}': {item}"
+              for sp in item.get("skills", []):
+                  skill_md = Path(sp) / "SKILL.md"
+                  assert skill_md.is_file(), f"Catalog skill path missing SKILL.md: {skill_md}"
+                  referenced_skills.add(Path(sp).name)
+              rp = item.get("resource_path")
+              if rp:
+                  assert Path(rp).is_dir(), f"Catalog resource_path missing directory: {rp}"
+
+          # 2. Validate every skills/*/SKILL.md has name & description frontmatter and is in catalog.json
           skills_dir = Path("skills")
-          if skills_dir.is_dir():
-              for child in sorted(skills_dir.iterdir()):
-                  if child.is_dir():
-                      md = child / "SKILL.md"
-                      assert md.is_file(), f"Skill directory {child} is missing SKILL.md"
-                      text = md.read_text(encoding="utf-8")
-                      m = re.match(r"^---\n(.*?)\n---", text, re.S)
-                      assert m, f"{md} must start with YAML frontmatter"
-                      fm = m.group(1)
-                      assert re.search(r"^name:\s*\S+", fm, re.M), f"{md} missing 'name:'"
-                      assert re.search(r"^description:\s*\S+", fm, re.M), f"{md} missing 'description:'"
+          actual_skills = set()
+          for child in sorted(skills_dir.iterdir()):
+              if child.is_dir():
+                  actual_skills.add(child.name)
+                  md = child / "SKILL.md"
+                  assert md.is_file(), f"Skill directory {child} is missing SKILL.md"
+                  text = md.read_text(encoding="utf-8")
+                  m = re.match(r"^---\n(.*?)\n---", text, re.S)
+                  assert m, f"{md} must start with YAML frontmatter"
+                  fm = m.group(1)
+                  assert re.search(r"^name:\s*\S+", fm, re.M), f"{md} missing 'name:'"
+                  assert re.search(r"^description:\s*\S+", fm, re.M), f"{md} missing 'description:'"
 
-          # 3. Lightweight secret pattern scan
+          unlisted = actual_skills - referenced_skills
+          assert not unlisted, f"Skills on disk not referenced in catalog.json: {sorted(unlisted)}"
+
+          # 3. Lightweight secret & junk guard
           secret_patterns = [
               ("OpenAI/API key", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b")),
               ("GitHub PAT", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b")),
@@ -52,10 +64,15 @@ jobs:
               dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "__pycache__")]
               for fn in files:
                   p = Path(root) / fn
+                  if fn == ".DS_Store" or "__MACOSX" in p.parts:
+                      errors.append(f"Junk file committed: {p}")
+                      continue
                   if fn == ".env" or (fn.startswith(".env.") and fn != ".env.example"):
                       errors.append(f"Forbidden env file committed: {p}")
                       continue
                   if str(p).endswith("validate-skills.yml"):
+                      continue
+                  if p.suffix.lower() in (".pdf", ".xlsx", ".docx", ".png", ".jpg", ".cube", ".zip"):
                       continue
                   try:
                       content = p.read_text(encoding="utf-8")
@@ -70,5 +87,5 @@ jobs:
                   print("ERROR:", e, file=sys.stderr)
               sys.exit(1)
 
-          print("All skill structure and secret checks passed.")
+          print(f"All checks passed: {len(cases)} cases, {len(actual_skills)} skills validated cleanly.")
           PY

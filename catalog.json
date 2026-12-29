@@ -1,8 +1,339 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "owner": "Miller",
+  "github": "https://github.com/miller-ai-lab/miller-skills",
   "x_handle": "@TuyetloanP81840",
-  "website": "https://miliagent.com",
+  "website": "https://miliagent.com/library/",
   "updated_at": "2026-12-29",
-  "skills": []
+  "total_cases": 16,
+  "total_skills": 18,
+  "cases": [
+    {
+      "case_no": "N°16",
+      "id": "scifi-4k-finishing-director",
+      "series": "v2-cinema",
+      "title": "AI 科幻大片制片与 4K 终剪 Skill",
+      "summary": "《沙海纪元》72 小时 4K 全流程导演与终剪工程包：巨物美学与光学 HUD 模板、三视图锁帧规程，以及 3 套 Python+FFmpeg 终剪脚本。",
+      "tags": [
+        "一人电影工业",
+        "沙海纪元 4K",
+        "Seedance 2.6",
+        "Python FFmpeg"
+      ],
+      "date": "2026-12-23",
+      "type": "skill",
+      "skills": [
+        "skills/mili-scifi-4k-finishing-director"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/",
+      "download_url": "https://miliagent.com/library/scifi-4k-finishing-director-skill.zip"
+    },
+    {
+      "case_no": "N°15",
+      "id": "cinema-sound-director",
+      "series": "v2-cinema",
+      "title": "电影级 AI 声场工程师 v2.0",
+      "summary": "院线级声场工程包：自动看片拆点、5 套即梦 SeedAudio 1.5 控声脚本、5 空间×7 纯数学零素材引擎直出 -14 LUFS 混音与 4 项响度体检。",
+      "tags": [
+        "一人电影工业",
+        "声音篇",
+        "SeedAudio 1.5",
+        "Python DSP"
+      ],
+      "date": "2026-12-18",
+      "type": "skill",
+      "skills": [
+        "skills/mili-cinema-sound-director"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/",
+      "download_url": "https://miliagent.com/library/cinema-sound-director-skill.zip"
+    },
+    {
+      "case_no": "N°14",
+      "id": "astra-oneshot-director",
+      "series": "v2-cinema",
+      "title": "Astra 一镜到底电影导演 Skill",
+      "summary": "60 秒 4K 电影宽银幕一镜到底完整开源包：6 幕导演锚点、防晕镜曲线、15 轨交响混音标准、Colab 自动停机 Blender 光追与 4K 质检脚本。",
+      "tags": [
+        "GPT-6.3 Astra",
+        "4K 一镜到底",
+        "Colab",
+        "Blender Cycles"
+      ],
+      "date": "2026-12-14",
+      "type": "skill",
+      "skills": [
+        "skills/astra-oneshot-director"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/",
+      "download_url": "https://miliagent.com/library/astra-oneshot-director-skill.zip"
+    },
+    {
+      "case_no": "N°13",
+      "id": "baimo-zhipianshi",
+      "series": "v2-cinema",
+      "title": "白模转实拍制片师包",
+      "summary": "承接 N°12 白模资产，按 80/20 设定卡、2K 首帧拦截门、A/B 分级省钱跑片把白模转为高定 1080P 大片，附自动精剪脚本与记账表。",
+      "tags": [
+        "TVC 大片",
+        "LibTV",
+        "即梦",
+        "可灵"
+      ],
+      "date": "2026-12-16",
+      "type": "skill",
+      "skills": [
+        "skills/previs-to-cinema-producer"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/",
+      "download_url": "https://miliagent.com/library/baimo-zhipianshi-skill.zip"
+    },
+    {
+      "case_no": "N°12",
+      "id": "blender-daoyantai",
+      "series": "v2-cinema",
+      "title": "Blender 3D 导演台包",
+      "summary": "零 3D 基础把免费 Blender 变成 3D 摄影棚，20 秒出 1080P 白模运镜与首尾帧；含 6 种大牌运镜模板、4 类 TVC 蓝图与 10 镜可跑脚本。",
+      "tags": [
+        "TVC 大片",
+        "Blender",
+        "3D 白模"
+      ],
+      "date": "2026-12-16",
+      "type": "skill",
+      "skills": [
+        "skills/blender-3d-director"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/",
+      "download_url": "https://miliagent.com/library/blender-daoyantai-skill.zip"
+    },
+    {
+      "case_no": "N°11",
+      "id": "fenjing-daoyan",
+      "series": "classic",
+      "title": "AI 短剧分镜导演包",
+      "summary": "把一场戏从剧本拆到成片：含 66 秒《雨夜》12 镜实战案例、首帧与讲戏提示词、衔接检查，以及 4 张可直接填写的工作表。",
+      "tags": [
+        "AI 短剧",
+        "分镜",
+        "制作"
+      ],
+      "date": "2026-11-30",
+      "type": "skill",
+      "skills": [
+        "skills/fenjing-daoyan"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/?tab=classic",
+      "download_url": "https://miliagent.com/library/fenjing-daoyan-skill.zip"
+    },
+    {
+      "case_no": "N°10",
+      "id": "biaoyan-zhidao",
+      "series": "classic",
+      "title": "AI 短剧表演指导包",
+      "summary": "给 AI 演员讲戏：按触发/想要/藏着/漏出来四步写按秒表演提示词，含 5 种演法、10 张实测表演卡、微表情词典与速查表。",
+      "tags": [
+        "AI 短剧",
+        "提示词",
+        "表演"
+      ],
+      "date": "2026-11-28",
+      "type": "skill",
+      "skills": [
+        "skills/biaoyan-zhidao"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/?tab=classic",
+      "download_url": "https://miliagent.com/library/biaoyan-skill.zip"
+    },
+    {
+      "case_no": "N°09",
+      "id": "dashi-peiseshi",
+      "series": "classic",
+      "title": "AI 短剧大师配色包",
+      "summary": "收录迪金斯、王家卫、韦斯·安德森、芬奇、诺兰、张艺谋等 15 位大师配色（5 旋钮拆解），含调色行话翻译与设备参数体检表。",
+      "tags": [
+        "AI 短剧",
+        "提示词",
+        "调色"
+      ],
+      "date": "2026-11-25",
+      "type": "skill",
+      "skills": [
+        "skills/dashi-peiseshi"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/?tab=classic",
+      "download_url": "https://miliagent.com/library/peise-skill.zip"
+    },
+    {
+      "case_no": "N°08",
+      "id": "dongfang-fenggeshi",
+      "series": "classic",
+      "title": "AI 短剧东方影像风格包",
+      "summary": "收录徐克武侠、卧虎藏龙、王家卫、港风复古、岁月神偷等 15 种东方电影风格，按光影/色彩/质感/构图拆解，含 15 种风格速查表。",
+      "tags": [
+        "AI 短剧",
+        "提示词",
+        "风格"
+      ],
+      "date": "2026-11-24",
+      "type": "skill",
+      "skills": [
+        "skills/dongfang-fenggeshi"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/?tab=classic",
+      "download_url": "https://miliagent.com/library/fengge-skill.zip"
+    },
+    {
+      "case_no": "N°07",
+      "id": "duanju-houqi",
+      "series": "classic",
+      "title": "AI 短剧后期剪辑技能包",
+      "summary": "全流程后期剪辑技能：体检清单、声音字幕混音、转场裁画幅调色与片头，附实拍同款 LUT、片名卡模板、剪辑清单与自动响度/出片脚本。",
+      "tags": [
+        "AI 短剧",
+        "剪映",
+        "后期",
+        "LUT"
+      ],
+      "date": "2026-11-19",
+      "type": "skill",
+      "skills": [
+        "skills/duanju-houqi"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/?tab=classic",
+      "download_url": "https://miliagent.com/library/houqi-skill.zip"
+    },
+    {
+      "case_no": "N°06",
+      "id": "duanju-chouka",
+      "series": "classic",
+      "title": "AI 短剧抽卡技能包",
+      "summary": "不绑模型的视频抽卡技能：先做锁定卡再按七层写 H3 / Seedance 2.5 提示词，抽废精准定位改动层级，附抽卡记录表。",
+      "tags": [
+        "AI 短剧",
+        "H3",
+        "Seedance",
+        "抽卡"
+      ],
+      "date": "2026-11-15",
+      "type": "skill",
+      "skills": [
+        "skills/duanju-chouka"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/?tab=classic",
+      "download_url": "https://miliagent.com/library/chouka-skill.zip"
+    },
+    {
+      "case_no": "N°05",
+      "id": "duanju-storyboard",
+      "series": "classic",
+      "title": "AI 短剧分镜技能包",
+      "summary": "短剧分镜师技能：贴一段剧本，先定站位、拆镜头、出 7 列分镜表并自检，最后合成可直接交给视频模型的 5–15 秒素材段。",
+      "tags": [
+        "AI 短剧",
+        "分镜",
+        "Claude 技能"
+      ],
+      "date": "2026-11-12",
+      "type": "skill",
+      "skills": [
+        "skills/duanju-storyboard"
+      ],
+      "resource_path": null,
+      "website_url": "https://miliagent.com/library/?tab=classic",
+      "download_url": "https://miliagent.com/library/fenjing-skill.zip"
+    },
+    {
+      "case_no": "N°04",
+      "id": "script-skills",
+      "series": "classic",
+      "title": "AI 短剧剧本技能包（3 技能 + 2 完整剧本彩蛋）",
+      "summary": "包含短剧总编剧、电影短片编剧、H3 剧本分镜版 3 个专业编剧技能，附 1–69 集完本短剧与电影短片《借我一天》两个完整剧本彩蛋。",
+      "tags": [
+        "AI 短剧",
+        "剧本",
+        "Claude 技能"
+      ],
+      "date": "2026-11-10",
+      "type": "skill-pack",
+      "skills": [
+        "skills/duanju-zongbianju",
+        "skills/cinematic-short-film-writer",
+        "skills/duanju-juben-fenjing-h3"
+      ],
+      "resource_path": "resources/04-script-skills-bonus",
+      "website_url": "https://miliagent.com/library/?tab=classic",
+      "download_url": "https://miliagent.com/library/script-skills.zip"
+    },
+    {
+      "case_no": "N°03",
+      "id": "h3-workflow",
+      "series": "classic",
+      "title": "H3 工作流导入包",
+      "summary": "调校好的 MiniMax H3 RunningHub 工作流（参考生视频、首尾帧、数字人三合一），清空素材后导入即可直接运行。",
+      "tags": [
+        "AI 短剧",
+        "RunningHub",
+        "MiniMax H3"
+      ],
+      "date": "2026-11-09",
+      "type": "workflow",
+      "skills": [],
+      "resource_path": "resources/03-h3-runninghub-workflow",
+      "website_url": "https://miliagent.com/library/?tab=classic",
+      "download_url": "https://miliagent.com/library/h3-workflow.zip"
+    },
+    {
+      "case_no": "N°02",
+      "id": "duanju-skills",
+      "series": "classic",
+      "title": "AI 短剧全流程技能包（3 技能套装）",
+      "summary": "从剧本（duanju-1-juben）→ 提示词与资产表（duanju-2-tishici）→ H3 出片修穿帮（duanju-3-h3-chupian）三步串联跑通一集 AI 短剧。",
+      "tags": [
+        "AI 短剧",
+        "全流程",
+        "Claude 技能"
+      ],
+      "date": "2026-11-08",
+      "type": "skill-pack",
+      "skills": [
+        "skills/duanju-1-juben",
+        "skills/duanju-2-tishici",
+        "skills/duanju-3-h3-chupian"
+      ],
+      "resource_path": "resources/02-duanju-skills-guide",
+      "website_url": "https://miliagent.com/library/?tab=classic",
+      "download_url": "https://miliagent.com/library/duanju-skills.zip"
+    },
+    {
+      "case_no": "N°01",
+      "id": "light-camera-cheatsheet",
+      "series": "classic",
+      "title": "光影与镜头速查（25 页手册）",
+      "summary": "写 AI 视频提示词时翻的 25 页：光的 4 个维度、三点布光、人像光型、景别、机位、9 种运镜、焦段、电影质感配方与翻车速查表。",
+      "tags": [
+        "AI 视频",
+        "光影",
+        "运镜",
+        "速查 PDF"
+      ],
+      "date": "2026-11-08",
+      "type": "guide",
+      "skills": [],
+      "resource_path": "resources/01-light-camera-cheatsheet",
+      "website_url": "https://miliagent.com/light/",
+      "download_url": "https://miliagent.com/light/light-camera-cheatsheet.pdf"
+    }
+  ]
 }
