@@ -26,7 +26,7 @@
 
 ```bash
 # 克隆本仓库
-git clone https://github.com/tuyetloanpham08-png/miller-skills.git
+git clone https://github.com/miller-ai-lab/miller-skills.git
 
 # 将需要的 Skill 目录复制到你的 Agent skills 目录，例如：
 # cp -r miller-skills/skills/<skill-name> ~/.agents/skills/
