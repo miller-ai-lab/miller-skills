@@ -6,9 +6,12 @@
 
 [![X (Twitter)](https://img.shields.io/badge/X-@TuyetloanP81840-000000?style=flat&logo=x&logoColor=white)](https://x.com/TuyetloanP81840)
 [![Website](https://img.shields.io/badge/Website-miliagent.com%2Flibrary-111111?style=flat&logo=safari&logoColor=white)](https://miliagent.com/library/)
+[![Miller Studio](https://img.shields.io/badge/Studio-studio.miliagent.com-f1904b?style=flat&logo=googlechrome&logoColor=white)](https://studio.miliagent.com)
 [![Cases](https://img.shields.io/badge/Cases-16%20(N%C2%B001--N%C2%B016)-0f766e?style=flat)](./catalog.json)
 [![Skills](https://img.shields.io/badge/Agent%20Skills-18-2563eb?style=flat)](./skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
+> **资源获取分层**：本仓库与官网 [miliagent.com/library](https://miliagent.com/library/) 持续保持基础资料与模型测评包免费开源；最新商业 TVC（《一人广告公司》）与《Agent 片场》完整可执行工程包统一在实战交流群首发——关注公众号 **「Mi li的AI实验室」** 回复 `TVC` 或 `Agent` 免费进群领取；在线导演工作台、Agent 搭建自习室与 VIP《一人电影工业》创始席位申请请直达 [studio.miliagent.com](https://studio.miliagent.com)。
 
 ---
 
